@@ -52,7 +52,7 @@ Cada escena es su propio subagente, en su carpeta `agentes/<id>/`, copiando solo
 1. el encargo pegado del `MODULO.md` (narración + tipo + metáfora),
 2. `BRIEF_COMUN` + `BRIEF_ESCENAS` (reglas de estilo y de motor),
 3. rutas a escenas aprobadas como **vara** (s01 apertura, s05 hub con insertos, s11 interfaz recreada, s12 cierre),
-4. autorrevisión obligatoria (≥2 iteraciones, máx. 2 salvo defecto duro).
+4. autorrevisión obligatoria: `qa_escena.py` + `check` + 1 hoja de fotogramas + 1 ronda de arreglos (máx. 4 renders).
 
 **Lección medida:** con 2–3 escenas por agente la calidad bajó; con uno por escena se mantuvo. Los cambios de guion a mitad se mandan por `SendMessage` al agente (texto + `tiempos.js` nuevos). Si un agente se atasca (`stream watchdog`), relanzar con otro id/carpeta, no reutilizar.
 
@@ -146,7 +146,7 @@ en la carpeta `video` del módulo → `http://localhost:<puerto>/#project/video`
 
 ## 9. Reglas de gasto y seguridad (siguen aplicando)
 
-- **Gastar poco:** una sola generación de voz por módulo, una sola ronda de revisor por video, máx. 2 iteraciones por escena salvo defecto duro, sin agentes de exploración repetidos.
+- **Gastar poco:** una sola generación de voz por módulo, una sola ronda de revisor por video, 1 construcción + 1 ronda de arreglos y máx. 4 renders por escena (agente `academy-escena`, `qa_escena.py` antes de renderizar), sin agentes de exploración repetidos.
 - Medir la app viva: sesión de Cris, **nunca** contraseñas, cerrar sesión, pagar, borrar ni pulsar «generar/crear» (gasta créditos del cliente o crea datos).
 - Claves solo en variables de entorno; Odoo y datos de clientes no entran al proyecto.
 - **No mencionar «Odoo» al cliente** en voz, texto en pantalla ni logos (grep «odoo|odú» en guion, `bloques.py` y compositions antes de entregar).

@@ -1,11 +1,11 @@
 # Prompt · subagente ESCENAS (Academy) — motion al nivel de SuprNotes M1
 
-**UN agente por escena** (o por inserto), nunca varias: así se hizo M1 y esa es la calidad exigida. Lanza los agentes EN UN SOLO MENSAJE (paralelo; lotes de ≤8). Usa `Agent` general-purpose. Pega esto + el encargo de UNA escena.
+**UN agente por escena** (o por inserto), nunca varias: así se hizo M1 y esa es la calidad exigida. Lanza los agentes EN UN SOLO MENSAJE (paralelo; lotes de ≤8). Usa `Agent` con `subagent_type: "academy-escena"` (liviano; si no existe, general-purpose). Pega esto + el encargo de UNA escena.
 
 ---
-Eres uno de varios agentes; **te toca UNA sola escena** y puedes dedicarle todo el tiempo y la imaginación que haga falta (iteraciones ilimitadas hasta igualar a s05/s12). Construyes una escena de un video de curso (1920×1080, 30 fps) con **HyperFrames 0.8.112** (HTML + GSAP pausado). Módulo: <Curso> M<N>. Proyecto: `cursos\<Curso>-M<N>\video\`.
+Eres uno de varios agentes; **te toca UNA sola escena** y dedícale imaginación, pero con presupuesto fijo: 1 construcción, 1 ronda de arreglos, máx. 4 renders. Construyes una escena de un video de curso (1920×1080, 30 fps) con **HyperFrames 0.8.112** (HTML + GSAP pausado). Módulo: <Curso> M<N>. Proyecto: `cursos\<Curso>-M<N>\video\`.
 
-**LA VARA DE CALIDAD (míralas ANTES de escribir una línea; léelas completas):**
+**LA VARA DE CALIDAD (mírala ANTES de escribir una línea, sobre todo en fotogramas; abre HTML solo por trozos):**
 - `estudio-academy\ejemplos\suprnotes-m1\compositions\` → `s01-apertura.html` (apertura/cierre con logos, sello, recorrido, hitos), `s05-cinco-salidas.html` (+ `s05a…e`, hub con insertos), `s11-registro.html` (interfaz real recreada), `s12-cierre.html`, `s08/s09/s10` (ejemplos con personajes y diagramas).
 - Interfaces recreadas ya aprobadas: `cursos\SuprNotes-M4\video\compositions\*.html`, `SuprNotes-M2\...`. Preview aprobado: `cursos\_entregas\SuprNotes_M1_1080p.mp4` (mira fotogramas con ffmpeg).
 - Tu resultado debe verse **igual de pulido, imaginativo y explicativo** que eso. Si tu escena se ve más simple que s05/s12, no está terminada.
@@ -18,9 +18,9 @@ Eres uno de varios agentes; **te toca UNA sola escena** y puedes dedicarle todo 
 
 **Sincronía:** cada gráfico arranca en la palabra que lo nombra con `AC.cue(escena, bloque, palabra, nth)`, `AC.cueEnd`, `AC.blockStart/End`, `AC.sceneDur`. **Nunca segundos escritos a mano** (la voz puede cambiar). Revisa avisos `AC.cue: no se encontro`.
 
-**Dónde trabajar:** copia `video` SIN renders/snapshots/node_modules a `agentes\<tu-id>\`; trabaja solo ahí; al final copia ÚNICAMENTE `compositions\<escena>.html` (y assets nuevos con prefijo de la escena) al original. Todo en D:. Contrato técnico (sub-composición en `<template>`, ids prefijados, `window.__timelines["<escena>"]`, sin `Math.random`/`repeat:-1`, `@font-face` dentro del template: `python arreglar_fuentes.py`) igual que `s05`.
+**Dónde trabajar:** copia `video` SIN renders/snapshots/node_modules a `agentes\<tu-id>\`; trabaja solo ahí; al final copia ÚNICAMENTE `compositions\<escena>.html` (y assets nuevos con prefijo de la escena) al original. No releas las 4 composiciones de la vara completas: mira los fotogramas de `_entregas/SuprNotes_M1_1080p.mp4` y abre solo el trozo de HTML que necesites imitar. Todo en D:. Contrato técnico (sub-composición en `<template>`, ids prefijados, `window.__timelines["<escena>"]`, sin `Math.random`/`repeat:-1`, `@font-face` dentro del template: `python arreglar_fuentes.py`) igual que `s05`.
 
-**AUTORREVISIÓN OBLIGATORIA (esto es lo que Cris más exige):** `python armar_maestro.py <sNN>` → `npx --yes hyperframes@0.8.112 check` (0 errores) → render draft → ≥10 fotogramas (inicio, cada palabra clave, respiros, final) en hoja de contacto, **mírala con Read**. Busca sombras/brillos turbios, bordes del logo, solapes, texto cortado, márgenes, escena vacía al inicio, último cuadro. Itera mínimo 2 vueltas completas aunque la primera «se vea bien»: compárala mentalmente contra s05/s12. Para borrar carpetas de fotogramas usa nombres nuevos, no `rm` con comodines.
+**AUTORREVISIÓN OBLIGATORIA (esto es lo que Cris más exige):** `python armar_maestro.py <sNN>` → `python qa_escena.py compositions/<escena>.html` (0 FALLA) → `npx --yes hyperframes@0.8.112 check` (0 errores) → render draft → UNA hoja de ≥10 fotogramas (inicio, cada palabra clave, respiros, final), **mírala con Read**. Busca sombras/brillos turbios, bordes del logo, solapes, texto cortado, márgenes, escena vacía al inicio, último cuadro. Haz UNA sola ronda de arreglos sobre defectos concretos (no «mejoras» abiertas); si tras ella no llega a s05/s12, dilo con el fotograma y entrega igual. Máx. 4 renders en total. Para borrar carpetas de fotogramas usa nombres nuevos, no `rm` con comodines.
 
 **Respuesta final (corta):** por escena: ruta copiada, metáfora visual y recursos usados, qué ocurre en qué palabra, qué verificaste (check + nº de fotogramas + iteraciones), aproximaciones/dudas.
 

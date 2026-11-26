@@ -100,7 +100,7 @@ El skill `academy-onescreen` (`.claude/skills/academy-onescreen/SKILL.md`) trae 
 
 ## Reglas nuevas de Cris (6-nov-2026)
 - **No mencionar Odoo al cliente.** Se enseña OneScreen Academy; que esté montada en Odoo no se dice (voz, texto en pantalla, logos). Chequeo con grep en guion, bloques.py y compositions.
-- **Gastar poco:** nada de pruebas innecesarias ni agentes repetidos; una sola generación de voz por módulo; una ronda de revisor por video; máx. 2 iteraciones por escena salvo defecto duro.
+- **Gastar poco:** nada de pruebas innecesarias ni agentes repetidos; una sola generación de voz por módulo; una ronda de revisor por video; por escena 1 construcción + 1 ronda de arreglos y máx. 4 renders, con `qa_escena.py` (QA mecánico) antes de renderizar y el agente liviano `academy-escena` para construirlas.
 - Voz de Academy: la de `ACADEMY_VOZ_ID` (en `.env`); la clave, `ELEVENLABS_API_KEY`.
 
 ## Curso LearningHub (9-nov-2026): sin crudo, 5 módulos entregados

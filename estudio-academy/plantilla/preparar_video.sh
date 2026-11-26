@@ -11,5 +11,5 @@ P="$(cd "$mod/../.." && pwd)/estudio-academy/plantilla/video"
 cp -rn "$P/assets/." "$A/"            # -n: no pisa lo que ya exista (assets de marca del curso)
 cp -f "$P/assets/academy.css" "$P/assets/academy.js" "$A/"   # el sistema compartido siempre al día
 cp "$mod/voz/ritmo/narracion_v2.wav" "$A/narracion.wav"
-cp "$P/hacer_tiempos.py" "$P/armar_maestro.py" "$P/arreglar_fuentes.py" "$P/quitar_brillos.py" "$P/sombras_neutras.py" "$V/"
+cp "$P/hacer_tiempos.py" "$P/armar_maestro.py" "$P/arreglar_fuentes.py" "$P/quitar_brillos.py" "$P/sombras_neutras.py" "$P/qa_escena.py" "$V/"
 cd "$V" && python hacer_tiempos.py && python armar_maestro.py | tail -1
